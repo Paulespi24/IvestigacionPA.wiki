@@ -32,7 +32,7 @@ Scala, al igual que Java, permite la programación concurrente utilizando hilos 
 
 ## Técnicas de Intercambio de Datos y Trabajo Colaborativo
 
-Los lenguajes de programación analizados proporcionan diversas técnicas para el intercambio de datos y el trabajo colaborativo entre tareas concurrentes:
+Scala proporciona diversas técnicas para el intercambio de datos y el trabajo colaborativo entre tareas concurrentes:
 
 •	Mensajes: Los actores se comunican mediante mensajes asincrónicos, lo que permite un intercambio de datos seguro y fiable.
 
