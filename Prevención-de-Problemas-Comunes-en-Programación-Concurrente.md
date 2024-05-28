@@ -69,7 +69,27 @@ Future.sequence(Seq(future1, future2)).onComplete { _ =>
 
 •	**Diseño de algoritmos concurrentes eficientes:** Un diseño eficiente de algoritmos concurrentes que evitan ciclos de espera innecesarios puede prevenir el livelock.
 
-
+````scala
+import scala.concurrent.Future
+import scala.concurrent.ExecutionContext.Implicits.global
+// Definir dos recursos compartidos
+val resource1 = new Object
+val resource2 = new Object
+// Función para intentar adquirir los recursos sin livelock
+def acquireResourcesWithoutLivelock(resourceA: Object, resourceB: Object): Unit = {
+  while (!resourceA.synchronized { resourceB.synchronized { true } }) {
+    Thread.sleep(100) // Esperar antes de volver a intentar
+  }
+  println("Recursos adquiridos sin livelock")
+}
+// Crear futuros para intentar adquirir recursos sin livelock
+val future1 = Future { acquireResourcesWithoutLivelock(resource1, resource2) }
+val future2 = Future { acquireResourcesWithoutLivelock(resource2, resource1) }
+// Esperar a que todos los futuros terminen
+Future.sequence(Seq(future1, future2)).onComplete { _ =>
+  println("Tareas completadas")
+}
+````
 
 ### 4. Resource starvation (Inanición de recursos)
 •	**Planificación justa:** Scala utiliza un planificador justo que asigna tiempo de CPU a las tareas concurrentes de forma equitativa, evitando que una tarea acapare todos los recursos y cause inanición a otras.
