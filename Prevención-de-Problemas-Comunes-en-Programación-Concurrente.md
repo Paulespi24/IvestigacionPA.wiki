@@ -136,8 +136,7 @@ Future.sequence(futures).onComplete { _ =>
 
 ### Conclusiones
 
-Los lenguajes de programación analizados (Scala, Go, Erlang y Rust) ofrecen modelos de concurrencia más avanzados y seguros que el modelo basado en hilos de Java. Estos modelos proporcionan mayor abstracción, modularidad y mecanismos de seguridad integrados para prevenir problemas comunes de concurrencia. La elección del lenguaje de programación adecuado para una tarea específica dependerá de los requisitos específicos del proyecto, como el rendimiento, la escalabilidad y la facilidad de uso.
-
+El lenguaje de programacion Scala ofrecenmodelos de concurrencia más avanzados y seguros que el modelo basado en hilos de Java. Estos modelos proporcionan mayor abstracción, modularidad y mecanismos de seguridad integrados para prevenir problemas comunes de concurrencia.
 
 
 
