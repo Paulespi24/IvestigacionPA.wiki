@@ -37,7 +37,8 @@ Future.sequence(futures).onComplete { _ =>
 
 •	**Diseño cuidadoso de sistemas concurrentes:** Un diseño cuidadoso de los sistemas concurrentes, evitando la dependencia circular de recursos, puede prevenir el deadlock.
 
-````import scala.concurrent.Future
+````scala
+import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.Implicits.global
 // Definir dos recursos mutuos compartidos
 val resource1 = new Object
