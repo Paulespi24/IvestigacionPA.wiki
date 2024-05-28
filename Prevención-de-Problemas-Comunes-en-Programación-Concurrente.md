@@ -132,35 +132,7 @@ Future.sequence(futures).onComplete { _ =>
 
 •	**Diseño cuidadoso de la asignación de prioridades:** Un diseño cuidadoso de la asignación de prioridades, evitando la dependencia de recursos de alta prioridad por parte de tareas de baja prioridad, puede prevenir la inversión de prioridades.
 
-````scala
-import akka.actor._
-// Definir un actor con una prioridad más alta
-class HighPriorityActor extends Actor {
-  override def receive: Receive = {
-    case msg =>
-      println(s"Actor de alta prioridad recibe mensaje: $msg")
-      // Realizar trabajo
-  }
-}
-// Definir un actor con una prioridad más baja
-class LowPriorityActor extends Actor {
-  override def receive: Receive = {
-    case msg =>
-      println(s"Actor de baja prioridad recibe mensaje: $msg")
-      // Realizar trabajo
-  }
-}
-// Crear el sistema de actores
-val system = ActorSystem("priority-inversion")
-// Crear los actores
-val highPriorityActor = system.actorOf(Props[HighPriorityActor])
-val lowPriorityActor = system.actorOf(Props[LowPriorityActor])
-// Enviar mensajes a los actores
-lowPriorityActor ! "Mensaje de baja prioridad"
-highPriorityActor ! "Mensaje de alta prioridad"
-// Detener el sistema de actores
-system.terminate()
-````
+
 
 ### Conclusiones
 
