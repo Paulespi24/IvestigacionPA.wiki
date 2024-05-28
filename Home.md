@@ -22,11 +22,11 @@ El uso de futuros (Futures) y promesas (Promises) para la programación asíncro
 
 Scala, al igual que Java, permite la programación concurrente utilizando hilos (Threads). Sin embargo, Scala también ofrece modelos de concurrencia más avanzados, como el modelo de actores a través del framework Akka. Compararemos estos modelos con el enfoque basado en Threads de Java, destacando las ventajas y diferencias de cada uno.
 
-**En comparación con el modelo de hilos de Java, los modelos de concurrencia de los lenguajes mencionados anteriormente ofrecen:**
+**En comparación con el modelo de hilos de Java, el modelo de concurrencia en Scala ofrece:**
 
 •	Mayor abstracción: Los modelos de concurrencia proporcionan una capa de abstracción más alta que los hilos, lo que facilita el diseño y la implementación de sistemas concurrentes.
 
-•	Mejor modularidad: Los modelos de concurrencia fomentan el modularidad y la composición de sistemas concurrentes, ya que las unidades de concurrencia (actores, goroutines, etc.) encapsulan datos y comportamiento.
+•	Mejor modularidad: Los modelos de concurrencia fomentan el modularidad y la composición de sistemas concurrentes, ya que las unidades de concurrencia (actores) encapsulan datos y comportamiento.
 
 •	Mayor seguridad: Los modelos de concurrencia ofrecen mecanismos de seguridad integrados, como la inmutabilidad y la comunicación asincrónica, para prevenir problemas comunes como las condiciones de carrera.
 
