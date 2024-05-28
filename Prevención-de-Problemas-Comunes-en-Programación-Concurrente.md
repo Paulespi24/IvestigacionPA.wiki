@@ -10,7 +10,8 @@
 
 •	**Monads:** Los monads proporcionan una forma segura de encapsular y manipular datos mutables, aislando las operaciones concurrentes y previniendo conflictos.
 
-````import scala.concurrent.Future
+````scala
+import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.Implicits.global
 // Definir una variable mutable compartida
 var counter = 0
@@ -68,7 +69,8 @@ Future.sequence(Seq(future1, future2)).onComplete { _ =>
 
 •	**Diseño de algoritmos concurrentes eficientes:** Un diseño eficiente de algoritmos concurrentes que evitan ciclos de espera innecesarios puede prevenir el livelock.
 
-````import scala.concurrent.Future
+````scala
+import scala.concurrent.Future
 import scala.concurrent.ExecutionContext.Implicits.global
 // Definir dos recursos compartidos
 val resource1 = new Object
@@ -96,7 +98,8 @@ Future.sequence(Seq(future1, future2)).onComplete { _ =>
 
 •	**Monitoreo y ajuste del sistema:** El monitoreo del uso de recursos y el ajuste del sistema en caso de inanición pueden ayudar a prevenir este problema.
 
-````import scala.concurrent.Future
+````scala
+import scala.concurrent.Future
 import scala.concurrent.ExecutionContext
 // Definir un ExecutionContext con planificación justa
 val fairExecutionContext = ExecutionContext.fromExecutor(new java.util.concurrent.ForkJoinPool(
@@ -129,7 +132,8 @@ Future.sequence(futures).onComplete { _ =>
 
 •	**Diseño cuidadoso de la asignación de prioridades:** Un diseño cuidadoso de la asignación de prioridades, evitando la dependencia de recursos de alta prioridad por parte de tareas de baja prioridad, puede prevenir la inversión de prioridades.
 
-````import akka.actor._
+````scala
+import akka.actor._
 // Definir un actor con una prioridad más alta
 class HighPriorityActor extends Actor {
   override def receive: Receive = {
